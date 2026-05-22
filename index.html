@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Avaliação de Forró</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #f4efe6;
+  --surface: #ffffff;
+  --ink: #2a2118;
+  --muted: #7c6f5e;
+  --line: #e4dac8;
+  --navy: #1f3a52;
+  --amber: #d98b2b;
+  --amber-dark: #b86f17;
+  --green: #2e8b57;
+  --red: #c0492f;
+  --yellow: #d9a82b;
+  --radius: 14px;
+  --shadow: 0 2px 14px rgba(42, 33, 24, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 20px; }
+.topbar { background: var(--navy); color: #fff; padding: 18px 0; box-shadow: var(--shadow); }
+.topbar-inner { display: flex; align-items: center; gap: 12px; }
+.brand-mark { color: var(--amber); font-size: 1.5rem; }
+.brand { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 600; letter-spacing: 0.2px; }
+main.wrap { padding-top: 32px; padding-bottom: 56px; }
+h2 { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 600; margin-bottom: 6px; }
+h3 { font-family: 'Fraunces', serif; font-weight: 600; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.72rem;
+  font-weight: 700; color: var(--amber-dark); margin-bottom: 4px;
+}
+.muted { color: var(--muted); font-size: 0.95rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px;
+}
+.card-title { font-size: 1.15rem; }
+.card-divider { height: 1px; background: var(--line); margin: 12px 0 16px; }
+.field { margin-top: 16px; }
+.field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+.field-row { display: flex; gap: 14px; }
+.field-row .field { flex: 1; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: #fcfaf5;
+  border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 139, 43, .18);
+}
+textarea { resize: vertical; }
+.btn {
+  font: inherit; font-weight: 600; border: none; border-radius: 10px;
+  padding: 13px 22px; cursor: pointer;
+  transition: transform .08s, background .15s, box-shadow .15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--amber); color: #fff; }
+.btn-primary:hover { background: var(--amber-dark); }
+.btn-ghost { background: transparent; color: var(--navy); border: 1px solid var(--line); }
+.btn-ghost:hover { background: #fff; }
+.actions { display: flex; justify-content: space-between; gap: 14px; margin-top: 8px; }
+.actions .btn { flex: 1; }
+.eval-head { margin-bottom: 22px; }
+.progress { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.progress-bar { flex: 1; height: 9px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress-bar span {
+  display: block; height: 100%; width: 0%; background: var(--green);
+  border-radius: 99px; transition: width .25s ease;
+}
+.progress-text { font-size: 0.85rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
+.cards-grid .card { margin-bottom: 0; }
+.variable { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.variable:last-child { border-bottom: none; padding-bottom: 0; }
+.variable-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; }
+.faces { display: flex; gap: 8px; }
+.face {
+  flex: 1; background: #fcfaf5; border: 1.5px solid var(--line); border-radius: 10px;
+  padding: 8px 4px; cursor: pointer; text-align: center;
+  transition: border-color .12s, background .12s, transform .08s;
+}
+.face:hover { border-color: var(--amber); }
+.face:active { transform: scale(.96); }
+.face .emoji { font-size: 1.5rem; display: block; line-height: 1.2; }
+.face .face-label { font-size: 0.62rem; font-weight: 600; color: var(--muted); }
+.face.selected { border-color: var(--navy); border-width: 2px; }
+.face.selected.r0 { background: #fbe7e2; }
+.face.selected.r1 { background: #fbf1d8; }
+.face.selected.r2 { background: #dff0e6; }
+.face.selected .face-label { color: var(--ink); }
+.result-options { display: flex; gap: 14px; margin-top: 14px; }
+.result-btn {
+  flex: 1; font: inherit; font-weight: 700; padding: 14px; border-radius: 10px;
+  border: 2px solid var(--line); background: #fcfaf5; cursor: pointer; transition: all .12s;
+}
+.result-btn:hover { border-color: var(--amber); }
+.result-btn.selected[data-result="Aprovado"] { background: #dff0e6; border-color: var(--green); color: var(--green); }
+.result-btn.selected[data-result="Reprovado"] { background: #fbe7e2; border-color: var(--red); color: var(--red); }
+.form-error {
+  background: #fbe7e2; border: 1px solid #e6b5aa; color: var(--red);
+  border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; font-weight: 500; margin: 10px 0 14px;
+}
+#review-content { margin-top: 18px; }
+.rev-meta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; padding: 16px;
+  background: #fcfaf5; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 18px;
+}
+.rev-meta div span { display: block; }
+.rev-meta .k {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: .8px;
+  font-weight: 700; color: var(--muted);
+}
+.rev-meta .v { font-weight: 600; }
+.rev-result { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; }
+.rev-result.aprovado { color: var(--green); }
+.rev-result.reprovado { color: var(--red); }
+.rev-cat { margin-top: 18px; }
+.rev-cat h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.rev-var {
+  display: flex; justify-content: space-between; gap: 12px; padding: 7px 0;
+  border-bottom: 1px dashed var(--line); font-size: 0.93rem;
+}
+.rev-var .tag { font-weight: 600; white-space: nowrap; }
+.rev-var .tag .dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 99px;
+  margin-right: 6px; vertical-align: middle;
+}
+.dot.r0 { background: var(--red); }
+.dot.r1 { background: var(--yellow); }
+.dot.r2 { background: var(--green); }
+.rev-obs {
+  margin-top: 18px; padding: 14px 16px; background: #fcfaf5;
+  border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; font-size: 0.93rem;
+}
+.sitefoot { padding: 24px 0; border-top: 1px solid var(--line); }
+.sitefoot .muted { font-size: 0.85rem; }
+@media (max-width: 760px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .field-row { flex-direction: column; gap: 0; }
+  .brand { font-size: 1.2rem; }
+  h2 { font-size: 1.45rem; }
+  .actions { flex-direction: column-reverse; }
+  .rev-meta { grid-template-columns: 1fr; }
+  .face .emoji { font-size: 1.7rem; }
+  .face { padding: 10px 4px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand-mark">✶</span>
+    <h1 class="brand">Avaliação de Forró</h1>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- TELA DE AVALIAÇÃO -->
+  <section id="screen-eval" class="screen">
+    <div class="eval-head">
+      <h2>Avaliação da dança</h2>
+      <p class="muted">Preencha os dados, avalie cada variável e gere o PDF do aluno.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Dados da avaliação</h3>
+      <div class="card-divider"></div>
+      <div class="field">
+        <label for="studentName">Nome do aluno</label>
+        <input type="text" id="studentName" placeholder="Ex.: Maria Souza" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="teacherName">Nome do professor</label>
+        <input type="text" id="teacherName" placeholder="Ex.: João Lima" autocomplete="off" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="evaluationDate">Data da avaliação</label>
+          <input type="date" id="evaluationDate" />
+        </div>
+        <div class="field">
+          <label for="level">Nível avaliado</label>
+          <select id="level">
+            <option value="">Selecione...</option>
+            <option value="F1">F1</option>
+            <option value="F2">F2</option>
+            <option value="M1">M1</option>
+            <option value="M2">M2</option>
+            <option value="AV1">AV1</option>
+            <option value="AV2">AV2</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar"><span id="progress-fill"></span></div>
+      <span id="progress-text" class="progress-text">0 de 0 avaliadas</span>
+    </div>
+    <div style="height:16px"></div>
+
+    <div id="cards" class="cards-grid"></div>
+
+    <div class="card">
+      <h3 class="card-title">Observações sobre a dança do aluno</h3>
+      <div class="card-divider"></div>
+      <textarea id="observations" rows="5"
+        placeholder="Escreva os principais pontos observados na dança do aluno, incluindo pontos fortes, pontos de melhoria e recomendações para evolução."></textarea>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Resultado final</h3>
+      <div class="card-divider"></div>
+      <p class="muted">A decisão é do professor. O sistema não calcula automaticamente.</p>
+      <div class="result-options">
+        <button class="result-btn" data-result="Aprovado">Aprovado</button>
+        <button class="result-btn" data-result="Reprovado">Reprovado</button>
+      </div>
+    </div>
+
+    <p id="eval-error" class="form-error" hidden></p>
+    <div class="actions">
+      <button id="btn-review" class="btn btn-primary">Revisar avaliação</button>
+    </div>
+  </section>
+
+  <!-- TELA DE REVISÃO -->
+  <section id="screen-review" class="screen" hidden>
+    <div class="card">
+      <h2>Revisão da avaliação</h2>
+      <p class="muted">Confira todos os dados antes de gerar o PDF.</p>
+      <div id="review-content"></div>
+    </div>
+    <div class="actions">
+      <button id="btn-edit" class="btn btn-ghost">Editar avaliação</button>
+      <button id="btn-pdf" class="btn btn-primary">Exportar PDF</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sitefoot">
+  <p class="wrap muted">Sistema de avaliação de alunos de forró · MVP</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+
+const CATEGORIES = [
+  { name: 'Auto Sustentação', variables: ['Auto Sustentação'] },
+  { name: 'Condução / Resposta', variables: ['Braço contraído', 'Desenho', 'Força', 'Sustentação', 'Timming'] },
+  { name: 'Desenvoltura', variables: ['Agilidade', 'Autonomia', 'Contato', 'Encadeamento', 'Marcação', 'Repertório', 'Ritmo'] },
+  { name: 'Deslocamento', variables: ['Abertura de espaços', 'Aproximação', 'Giros em linha', 'Referência', 'Troca de lado'] },
+  { name: 'Musicalidade', variables: ['Lenta', 'Rápida'] },
+];
+
+const RATINGS = [
+  { emoji: '😟', label: 'Precisa melhorar' },
+  { emoji: '😐', label: 'Em desenvolvimento' },
+  { emoji: '😄', label: 'Bom domínio' },
+];
+
+const TOTAL_VARS = CATEGORIES.reduce((n, c) => n + c.variables.length, 0);
+
+const state = {
+  studentName: '', teacherName: '', evaluationDate: '', level: '',
+  finalResult: '', observations: '', evaluation: {},
+};
+
+const $ = (id) => document.getElementById(id);
+
+function showScreen(id) {
+  ['screen-eval', 'screen-review'].forEach((s) => { $(s).hidden = s !== id; });
+  window.scrollTo(0, 0);
+}
+
+function ratingIndex(label) { return RATINGS.findIndex((r) => r.label === label); }
+
+/* ---------- AVALIAÇÃO ---------- */
+function buildEvalCards() {
+  const container = $('cards');
+  container.innerHTML = '';
+
+  CATEGORIES.forEach((cat) => {
+    if (!state.evaluation[cat.name]) state.evaluation[cat.name] = {};
+
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const title = document.createElement('h3');
+    title.className = 'card-title';
+    title.textContent = cat.name;
+    card.appendChild(title);
+
+    const divider = document.createElement('div');
+    divider.className = 'card-divider';
+    card.appendChild(divider);
+
+    cat.variables.forEach((varName) => {
+      const row = document.createElement('div');
+      row.className = 'variable';
+
+      const name = document.createElement('div');
+      name.className = 'variable-name';
+      name.textContent = varName;
+      row.appendChild(name);
+
+      const faces = document.createElement('div');
+      faces.className = 'faces';
+
+      RATINGS.forEach((rating, idx) => {
+        const face = document.createElement('button');
+        face.type = 'button';
+        face.className = 'face';
+        face.innerHTML =
+          '<span class="emoji">' + rating.emoji + '</span>' +
+          '<span class="face-label">' + rating.label + '</span>';
+
+        if (state.evaluation[cat.name][varName] === rating.label) {
+          face.classList.add('selected', 'r' + idx);
+        }
+
+        face.addEventListener('click', () => {
+          state.evaluation[cat.name][varName] = rating.label;
+          faces.querySelectorAll('.face').forEach((f) => {
+            f.classList.remove('selected', 'r0', 'r1', 'r2');
+          });
+          face.classList.add('selected', 'r' + idx);
+          updateProgress();
+        });
+
+        faces.appendChild(face);
+      });
+
+      row.appendChild(faces);
+      card.appendChild(row);
+    });
+
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function countAnswered() {
+  let n = 0;
+  CATEGORIES.forEach((cat) => {
+    cat.variables.forEach((v) => {
+      if (state.evaluation[cat.name] && state.evaluation[cat.name][v]) n++;
+    });
+  });
+  return n;
+}
+
+function updateProgress() {
+  const done = countAnswered();
+  $('progress-fill').style.width = (done / TOTAL_VARS) * 100 + '%';
+  $('progress-text').textContent = done + ' de ' + TOTAL_VARS + ' avaliadas';
+}
+
+document.querySelectorAll('.result-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.finalResult = btn.dataset.result;
+    document.querySelectorAll('.result-btn').forEach((b) => {
+      b.classList.toggle('selected', b === btn);
+    });
+  });
+});
+
+$('btn-review').addEventListener('click', () => {
+  state.studentName = $('studentName').value.trim();
+  state.teacherName = $('teacherName').value.trim();
+  state.evaluationDate = $('evaluationDate').value;
+  state.level = $('level').value;
+  state.observations = $('observations').value.trim();
+
+  const problems = [];
+  const missing = [];
+  if (!state.studentName) missing.push('Nome do aluno');
+  if (!state.teacherName) missing.push('Nome do professor');
+  if (!state.evaluationDate) missing.push('Data da avaliação');
+  if (!state.level) missing.push('Nível avaliado');
+  if (missing.length) {
+    problems.push('Preencha os dados da avaliação: ' + missing.join(', ') + '.');
+  }
+  if (countAnswered() < TOTAL_VARS) {
+    problems.push('Você ainda não avaliou todas as variáveis. Preencha todas as carinhas.');
+  }
+  if (!state.observations) {
+    problems.push('Preencha as observações sobre a dança do aluno.');
+  }
+  if (!state.finalResult) {
+    problems.push('Selecione o resultado final: Aprovado ou Reprovado.');
+  }
+
+  const err = $('eval-error');
+  if (problems.length) {
+    err.textContent = problems.join(' ');
+    err.hidden = false;
+    return;
+  }
+  err.hidden = true;
+  buildReview();
+  showScreen('screen-review');
+});
+
+/* ---------- REVISÃO ---------- */
+function formatDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return d + '/' + m + '/' + y;
+}
+
+function buildReview() {
+  const c = $('review-content');
+  c.innerHTML = '';
+
+  const meta = document.createElement('div');
+  meta.className = 'rev-meta';
+  const resultClass = state.finalResult === 'Aprovado' ? 'aprovado' : 'reprovado';
+  meta.innerHTML =
+    metaItem('Aluno', state.studentName) +
+    metaItem('Professor', state.teacherName) +
+    metaItem('Data', formatDate(state.evaluationDate)) +
+    metaItem('Nível', state.level) +
+    '<div><span class="k">Resultado final</span>' +
+    '<span class="v rev-result ' + resultClass + '">' + state.finalResult + '</span></div>';
+  c.appendChild(meta);
+
+  CATEGORIES.forEach((cat) => {
+    const block = document.createElement('div');
+    block.className = 'rev-cat';
+    const h = document.createElement('h3');
+    h.textContent = cat.name;
+    block.appendChild(h);
+
+    cat.variables.forEach((v) => {
+      const label = state.evaluation[cat.name][v];
+      const idx = ratingIndex(label);
+      const row = document.createElement('div');
+      row.className = 'rev-var';
+      row.innerHTML =
+        '<span>' + escapeHtml(v) + '</span>' +
+        '<span class="tag"><span class="dot r' + idx + '"></span>' + escapeHtml(label) + '</span>';
+      block.appendChild(row);
+    });
+    c.appendChild(block);
+  });
+
+  const obsTitle = document.createElement('h3');
+  obsTitle.className = 'rev-cat';
+  obsTitle.style.marginBottom = '0';
+  obsTitle.textContent = 'Observações do professor';
+  c.appendChild(obsTitle);
+
+  const obs = document.createElement('div');
+  obs.className = 'rev-obs';
+  obs.textContent = state.observations;
+  c.appendChild(obs);
+}
+
+function metaItem(k, v) {
+  return '<div><span class="k">' + k + '</span><span class="v">' + escapeHtml(v) + '</span></div>';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+}
+
+$('btn-edit').addEventListener('click', () => {
+  showScreen('screen-eval');
+});
+
+/* ---------- PDF ---------- */
+const RATING_COLOR = [
+  [192, 73, 47],
+  [217, 168, 43],
+  [46, 139, 87],
+];
+
+$('btn-pdf').addEventListener('click', generatePDF);
+
+function generatePDF() {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert('Não foi possível gerar o PDF. Verifique sua conexão com a internet e tente novamente.');
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+  const pageW = 210;
+  const pageH = 297;
+  const margin = 18;
+  const contentW = pageW - margin * 2;
+  let y = margin;
+
+  const ensureSpace = (needed) => {
+    if (y + needed > pageH - margin) {
+      doc.addPage();
+      y = margin;
+    }
+  };
+
+  doc.setFillColor(31, 58, 82);
+  doc.rect(0, 0, pageW, 26, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  doc.text('Avaliação de Forró', margin, 17);
+  y = 38;
+
+  doc.setTextColor(42, 33, 24);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  const headerLines = [
+    ['Aluno:', state.studentName],
+    ['Professor:', state.teacherName],
+    ['Data:', formatDate(state.evaluationDate)],
+    ['Nível:', state.level],
+  ];
+  headerLines.forEach(([k, v]) => {
+    doc.setFont('helvetica', 'bold');
+    doc.text(k, margin, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(v), margin + 26, y);
+    y += 7;
+  });
+  y += 2;
+
+  ensureSpace(16);
+  const approved = state.finalResult === 'Aprovado';
+  const rc = approved ? [46, 139, 87] : [192, 73, 47];
+  doc.setFillColor(rc[0], rc[1], rc[2]);
+  doc.roundedRect(margin, y, contentW, 12, 2, 2, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text('Resultado: ' + state.finalResult, pageW / 2, y + 8, { align: 'center' });
+  y += 20;
+  doc.setTextColor(42, 33, 24);
+
+  doc.setFontSize(13);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Avaliação por categorias', margin, y);
+  y += 8;
+
+  CATEGORIES.forEach((cat) => {
+    ensureSpace(14);
+    doc.setFontSize(11.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(31, 58, 82);
+    doc.text(cat.name, margin, y);
+    y += 2;
+    doc.setDrawColor(228, 218, 200);
+    doc.line(margin, y, margin + contentW, y);
+    y += 5;
+
+    doc.setTextColor(42, 33, 24);
+    cat.variables.forEach((v) => {
+      ensureSpace(7);
+      const label = state.evaluation[cat.name][v];
+      const idx = ratingIndex(label);
+      const col = RATING_COLOR[idx];
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text('•  ' + v + ':', margin + 2, y);
+
+      doc.setFillColor(col[0], col[1], col[2]);
+      doc.circle(margin + 92, y - 1.2, 1.4, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(col[0], col[1], col[2]);
+      doc.text(label, margin + 96, y);
+      doc.setTextColor(42, 33, 24);
+      y += 6;
+    });
+    y += 4;
+  });
+
+  ensureSpace(20);
+  doc.setFontSize(13);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(31, 58, 82);
+  doc.text('Observações do professor', margin, y);
+  y += 7;
+  doc.setTextColor(42, 33, 24);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10.5);
+  const obsLines = doc.splitTextToSize(state.observations, contentW);
+  obsLines.forEach((line) => {
+    ensureSpace(6);
+    doc.text(line, margin, y);
+    y += 5.5;
+  });
+  y += 8;
+
+  const footer =
+    'Essa avaliação tem como objetivo orientar o desenvolvimento técnico do aluno dentro do ' +
+    'forró, destacando pontos fortes e pontos que ainda precisam ser trabalhados.';
+  ensureSpace(20);
+  doc.setDrawColor(228, 218, 200);
+  doc.line(margin, y, margin + contentW, y);
+  y += 6;
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(9);
+  doc.setTextColor(124, 111, 94);
+  doc.splitTextToSize(footer, contentW).forEach((line) => {
+    ensureSpace(5);
+    doc.text(line, margin, y);
+    y += 4.5;
+  });
+
+  const safeName = state.studentName.replace(/[^\p{L}\p{N}]+/gu, '_');
+  doc.save('Avaliacao_Forro_' + safeName + '.pdf');
+}
+
+/* ---------- init ---------- */
+(function init() {
+  const today = new Date();
+  const iso = today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-' +
+    String(today.getDate()).padStart(2, '0');
+  $('evaluationDate').value = iso;
+  buildEvalCards();
+})();
+</script>
+</body>
+</html>
